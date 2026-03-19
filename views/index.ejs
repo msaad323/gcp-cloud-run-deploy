@@ -1,0 +1,37 @@
+<section class="hero">
+    <h1 class="animate-up">Modern Backend <br><span>Scaling simplified.</span></h1>
+    <p class="animate-up delay-1">A lightweight, high-performance Express.js ecosystem designed for the future of cloud deployments.</p>
+    <div class="cta-buttons animate-up delay-2">
+        <button class="btn btn-primary" onclick="checkStatus()">Check System Status</button>
+        <a href="/features" class="btn btn-secondary">Explore Features</a>
+    </div>
+</section>
+
+<div id="status-card" class="status-card animate-up delay-3" style="display: none;">
+    <div class="status-badge">
+        <span class="dot"></span>
+        <p id="status-text">System Online</p>
+    </div>
+    <p id="status-message"></p>
+</div>
+
+<script>
+    async function checkStatus() {
+        const card = document.getElementById('status-card');
+        const text = document.getElementById('status-text');
+        const message = document.getElementById('status-message');
+        
+        try {
+            const response = await fetch('/api/status');
+            const data = await response.json();
+            
+            card.style.display = 'block';
+            text.innerText = 'System: ' + data.status;
+            message.innerText = data.message;
+        } catch (error) {
+            card.style.display = 'block';
+            text.innerText = 'System: Offline';
+            message.innerText = 'Could not connect to the backend.';
+        }
+    }
+</script>
