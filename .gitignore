@@ -22,7 +22,6 @@ Thumbs.db
 .idea/
 
 # Deployment artifacts
-Dockerfile
 .dockerignore
 deploy.sh
 C:\Users\91887\.gemini\antigravity\brain
